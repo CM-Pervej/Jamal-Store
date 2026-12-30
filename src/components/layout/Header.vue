@@ -1,72 +1,79 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
-import { useRoute } from 'vue-router'
+  import { onMounted, onUnmounted, ref, watch } from 'vue'
+  import { useRoute } from 'vue-router'
 
-const emit = defineEmits<{ search: [query: string] }>()
-const route = useRoute()
-const searchQuery = ref('')
-const menuOpen = ref(false)
-const menuRef = ref<HTMLElement | null>(null)
+  const emit = defineEmits<{ search: [query: string] }>()
+  const route = useRoute()
+  const searchQuery = ref('')
+  const menuOpen = ref(false)
+  const menuRef = ref<HTMLElement | null>(null)
 
-// Change these to match the products you sell
-const categories = [
-  { title: 'Fashion', items: ['Men', 'Women', 'Kids', 'Shoes'] },
-  { title: 'Electronics', items: ['Mobiles', 'Laptops', 'Audio', 'Accessories'] },
-  { title: 'Home & Living', items: ['Kitchen', 'Furniture', 'Decor', 'Bedding'] },
-  { title: 'Daily Needs', items: ['Grocery', 'Beauty', 'Health', 'Baby Care'] },
-]
+  // Change these to match the products you sell
+  const categories = [
+    { title: 'mudi dokan', label: 'Mudi Dokan' },
+    { title: 'poultry', label: 'Poultry & Chicken' },
+    { title: 'fashion', label: 'Fashion & Clothing' },
+    { title: 'electronics', label: 'Electronics & Gadgets' },
+    { title: 'furniture', label: 'Home & Furniture' },
+    { title: 'beauty', label: 'Beauty & Personal Care' },
+    { title: 'sports', label: 'Sports & Fitness' },
+    { title: 'baby', label: 'Baby & Kids' },
+    { title: 'books', label: 'Books & Stationery' },
+    { title: 'garden', label: 'Agriculture & Garden' },
+  ]
 
-const links = [
-  { label: 'All Products', to: '/products' },
-  { label: 'New Arrivals', to: '/new-arrivals', tag: 'New', color: 'bg-orange-500' },
-  { label: 'Popular', to: '/popular' },
-  { label: 'Special Offers', to: '/offers', tag: 'Hot', color: 'bg-red-500' },
-]
+  const links = [
+    { label: 'All Products', to: '/products' },
+    { label: 'New Arrivals', to: '/new-arrivals', tag: 'New', color: 'bg-orange-500' },
+    { label: 'Popular', to: '/popular' },
+    { label: 'Special Offers', to: '/offers', tag: 'Hot', color: 'bg-red-500' },
+    { label: 'Job', to: '/jobs', tag: 'Job', color: 'bg-blue-500' },
+  ]
 
-const actions = [
-  { label: 'Account', to: '/account', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M5 21a7 7 0 0 1 14 0' },
-  { label: 'Wishlist', to: '/wishlist', icon: 'M20.8 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21l8.800-8.600a5.500 5.500 0 0 0 0-7.800Z' },
-  { label: 'Cart', to: '/cart', icon: 'M3 3h2l2.500 13h11L21 7H6M10 21h.01M18 21h.01' },
-]
+  const actions = [
+    { label: 'Account', to: '/account', icon: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8M5 21a7 7 0 0 1 14 0' },
+    { label: 'Wishlist', to: '/wishlist', icon: 'M20.8 4.600a5.500 5.500 0 0 0-7.800 0L12 5.700l-1-1.100a5.500 5.500 0 0 0-7.800 7.800L12 21l8.800-8.600a5.500 5.500 0 0 0 0-7.800Z' },
+    { label: 'Cart', to: '/cart', icon: 'M3 3h2l2.500 13h11L21 7H6M10 21h.01M18 21h.01' },
+  ]
 
-const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
+  const slug = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-')
 
-const handleSearch = () => {
-  const query = searchQuery.value.trim()
-  if (query) emit('search', query)
-}
+  const handleSearch = () => {
+    const query = searchQuery.value.trim()
+    if (query) emit('search', query)
+  }
 
-// Hide the lower navigation on scroll down, show it on scroll up
-const showNav = ref(true)
-let lastY = 0
-const onScroll = () => {
-  const y = window.scrollY
-  if (y < 80) showNav.value = true
-  else if (Math.abs(y - lastY) < 8) return // ignore tiny movements
-  else showNav.value = y < lastY
-  lastY = y
-  if (!showNav.value) menuOpen.value = false
-}
+  // Hide the lower navigation on scroll down, show it on scroll up
+  const showNav = ref(true)
+  let lastY = 0
+  const onScroll = () => {
+    const y = window.scrollY
+    if (y < 80) showNav.value = true
+    else if (Math.abs(y - lastY) < 8) return // ignore tiny movements
+    else showNav.value = y < lastY
+    lastY = y
+    if (!showNav.value) menuOpen.value = false
+  }
 
-// Close the menu on page change, outside click or Escape
-watch(() => route.fullPath, () => (menuOpen.value = false))
-const onClick = (e: MouseEvent) => {
-  if (!menuRef.value?.contains(e.target as Node)) menuOpen.value = false
-}
-const onKey = (e: KeyboardEvent) => {
-  if (e.key === 'Escape') menuOpen.value = false
-}
-onMounted(() => {
-  lastY = window.scrollY
-  window.addEventListener('scroll', onScroll, { passive: true })
-  document.addEventListener('click', onClick)
-  document.addEventListener('keydown', onKey)
-})
-onUnmounted(() => {
-  window.removeEventListener('scroll', onScroll)
-  document.removeEventListener('click', onClick)
-  document.removeEventListener('keydown', onKey)
-})
+  // Close the menu on page change, outside click or Escape
+  watch(() => route.fullPath, () => (menuOpen.value = false))
+  const onClick = (e: MouseEvent) => {
+    if (!menuRef.value?.contains(e.target as Node)) menuOpen.value = false
+  }
+  const onKey = (e: KeyboardEvent) => {
+    if (e.key === 'Escape') menuOpen.value = false
+  }
+  onMounted(() => {
+    lastY = window.scrollY
+    window.addEventListener('scroll', onScroll, { passive: true })
+    document.addEventListener('click', onClick)
+    document.addEventListener('keydown', onKey)
+  })
+  onUnmounted(() => {
+    window.removeEventListener('scroll', onScroll)
+    document.removeEventListener('click', onClick)
+    document.removeEventListener('keydown', onKey)
+  })
 </script>
 
 <template>
@@ -128,17 +135,14 @@ onUnmounted(() => {
       <div
         v-show="menuOpen"
         id="category-menu"
-        class="absolute left-4 right-4 top-full grid max-h-[65vh] grid-cols-2 gap-6 overflow-y-auto rounded-b-xl border border-gray-100 bg-white p-6 shadow-xl md:grid-cols-4"
+        class="absolute top-full grid max-h-[65vh] grid-cols-1 gap-2 overflow-y-auto rounded-b-xl border border-gray-100 bg-white p-6 shadow-xl"
       >
         <div v-for="group in categories" :key="group.title">
-          <h3 class="mb-3 border-b border-emerald-100 pb-2 text-sm font-bold text-emerald-950">{{ group.title }}</h3>
           <RouterLink
-            v-for="item in group.items"
-            :key="item"
-            :to="`/categories/${slug(item)}`"
-            class="block py-1.5 text-sm text-gray-600 hover:text-emerald-800"
+            :to="`${slug(group.title)}`"
+            class="block py-1.5 text-sm text-gray-600 hover:text-emerald-800 border-b border-b-amber-200"
           >
-            {{ item }}
+            {{ group.label }}
           </RouterLink>
         </div>
       </div>

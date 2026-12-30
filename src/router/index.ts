@@ -5,6 +5,7 @@ import PoultryView from '@/pages/PoultryView.vue'
 import FashionElectronicsView from '@/pages/FashionElectronicsView.vue'
 import ProductDetailsView from '@/pages/ProductDetailsView.vue'
 import ProductsView from '@/pages/ProductsView.vue'
+import Job from '@/Job.vue'
 
 const routes = [
     { path: '/', component: Home },
@@ -13,6 +14,7 @@ const routes = [
     { path: '/fashion-electronics',name: 'fashion-electronics',component: FashionElectronicsView },
     { path: '/product/:id',name: 'product-details',component: ProductDetailsView },
     { path: '/products', name: 'products', component: ProductsView },
+    { path: '/jobs', name: 'jobs', component: Job },
   ]
 
 const router = createRouter({
