@@ -284,6 +284,7 @@
   { "id": 283, "name": "Bio-Xin Cosmeceuticals", "url": "https://linkedin.com/company/bio-xin-cosmeceuticals", "type": "company" },
   
 
+  
   { "id": 1, "name": "LinkedIn", "url": "https://www.linkedin.com", "type": "job_portal" },
   { "id": 2, "name": "Bdjobs", "url": "https://bdjobs.com", "type": "job_portal" },
   { "id": 3, "name": "Hirify", "url": "https://hirify.me/", "type": "job_portal" },
